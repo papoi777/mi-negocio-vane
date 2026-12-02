@@ -1,0 +1,12 @@
+{% extends 'catalog/base.html' %}
+
+{% block titulo %}Acerca del Proyecto{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <h2>Acerca del Sistema</h2>
+    <p>Este proyecto fue desarrollado como parte de las prácticas de desarrollo de software en CECYTEM Tequixquiac.</p>
+    <p>Permite gestionar un catálogo de productos utilizando la arquitectura MVT (Model-View-Template) de Django.</p>
+    <a href="{% url 'catalog:inicio' %}" class="btn">Volver al Inicio</a>
+</div>
+{% endblock %}
