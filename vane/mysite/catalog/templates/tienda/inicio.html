@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Taquería El Toro{% endblock %}
+
+{% block content %}
+    <div class="card hero">
+        <h2>Bienvenido a Taquería El Toro</h2>
+        <p>Software que crece con tu negocio.</p>
+        <div style="margin-top:14px;">
+            <a href="{% url 'lista_productos' %}" class="btn btn-warning">Ver productos</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Ir al dashboard</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Categorías</h3>
+        {% for categoria in categorias %}
+            <span class="chip">{{ categoria.nombre }}</span>
+        {% empty %}
+            <p>No hay categorías registradas.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h3>Productos Activos</h3>
+        <table>
+            <thead>
+                <tr><th>Producto</th><th>Precio</th><th>Stock</th></tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.nombre }}</td>
+                    <td>${{ producto.precio }}</td>
+                    <td>{% if producto.stock == 0 %}<span class="agotado">Agotado</span>{% else %}{{ producto.stock }}{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No hay productos activos.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
