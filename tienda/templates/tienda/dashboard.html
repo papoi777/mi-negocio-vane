@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Dashboard - Mi Negocio{% endblock %}
+{% block title %}Dashboard - Taquería El Toro{% endblock %}
 
 {% block content %}
 <h2 style="margin-bottom:20px;">📊 Panel de Control</h2>
@@ -8,19 +8,19 @@
 <!-- Tarjetas de resumen -->
 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px; margin-bottom:25px;">
   <div class="card" style="text-align:center;">
-    <h3 style="color:#2563eb;">{{ total_categorias }}</h3>
+    <h3 style="color:#B22222;">{{ total_categorias }}</h3>
     <p>Categorías</p>
   </div>
   <div class="card" style="text-align:center;">
-    <h3 style="color:#16a34a;">{{ total_productos }}</h3>
+    <h3 style="color:#2F7D3A;">{{ total_productos }}</h3>
     <p>Productos</p>
   </div>
   <div class="card" style="text-align:center;">
-    <h3 style="color:#d97706;">{{ total_clientes }}</h3>
+    <h3 style="color:#D9730D;">{{ total_clientes }}</h3>
     <p>Clientes</p>
   </div>
   <div class="card" style="text-align:center;">
-    <h3 style="color:#dc2626;">{{ productos_sin_stock }}</h3>
+    <h3 style="color:#5B1010;">{{ productos_sin_stock }}</h3>
     <p>Sin stock</p>
   </div>
 </div>

@@ -3,50 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Mi Negocio{% endblock %}</title>
+    <title>{% block title %}Taquería El Toro{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --oro: #F7C948;
+            --rojo: #B22222;
+            --rojo-osc: #7A1616;
+            --crema: #FBF7DC;
+            --texto: #3B2A20;
+        }
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            color: #333;
+            font-family: 'Nunito', Arial, sans-serif;
+            background: var(--rojo-osc);
+            color: var(--texto);
         }
+        h1, h2, h3 {
+            font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
+            letter-spacing: 0.5px;
+        }
+        h2 { color: var(--rojo); margin-bottom: 8px; }
+        h3 { color: var(--rojo-osc); margin-bottom: 6px; }
         header {
-            background: #1e293b;
-            color: #fff;
-            padding: 15px 30px;
+            background: var(--oro);
+            color: var(--rojo-osc);
+            padding: 14px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 5px solid var(--rojo);
         }
         header h1 {
-            font-size: 22px;
+            font-size: 24px;
+            color: var(--rojo-osc);
+            text-transform: uppercase;
+        }
+        header nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
         }
         header nav a {
-            color: #fff;
+            color: var(--rojo-osc);
             text-decoration: none;
-            margin-left: 20px;
             font-weight: bold;
+            padding: 6px 13px;
+            border-radius: 20px;
         }
-        header nav a:hover {
-            color: #38bdf8;
+        header nav a:hover, header nav a.activo {
+            background: var(--rojo);
+            color: var(--oro);
         }
         .container {
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 0 20px;
+            width: min(1100px, calc(100% - 24px));
+            margin: 26px auto;
+            padding: 24px;
+            background: var(--crema);
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
         }
         .card {
             background: #fff;
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 6px rgba(122,22,22,0.15);
+            border-top: 4px solid var(--rojo);
             margin-bottom: 20px;
+            overflow-x: auto;
         }
+        .card[style*="text-align:center"] h3 {
+            font-size: 34px;
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--rojo), var(--rojo-osc));
+            color: var(--crema);
+            border-top: 4px solid var(--oro);
+        }
+        .hero h2 { color: var(--oro); font-size: 30px; }
+        .chip {
+            display: inline-block;
+            background: #FBE7A1;
+            color: var(--rojo-osc);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 4px 6px 4px 0;
+        }
+        .agotado { color: var(--rojo); font-weight: bold; }
         .btn {
             display: inline-block;
             padding: 10px 16px;
@@ -57,13 +110,14 @@
             border: none;
             cursor: pointer;
             font-size: 14px;
+            font-family: inherit;
             margin: 2px;
         }
-        .btn-primary { background: #2563eb; }
-        .btn-success { background: #16a34a; }
-        .btn-danger { background: #dc2626; }
-        .btn-warning { background: #d97706; }
-        .btn-secondary { background: #64748b; }
+        .btn-primary { background: var(--rojo); }
+        .btn-success { background: #2F7D3A; }
+        .btn-danger { background: #5B1010; }
+        .btn-warning { background: var(--oro); color: var(--rojo-osc); }
+        .btn-secondary { background: #8D6E63; }
         .btn:hover { opacity: 0.9; }
         table {
             width: 100%;
@@ -73,11 +127,13 @@
         th, td {
             padding: 10px;
             text-align: left;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #E6D9A8;
         }
         th {
-            background: #f1f5f9;
+            background: var(--rojo-osc);
+            color: var(--crema);
         }
+        tbody tr:nth-child(even) td { background: #FFF9E3; }
         .messages {
             list-style: none;
             margin-bottom: 15px;
@@ -88,32 +144,41 @@
             margin-bottom: 8px;
         }
         .messages .success {
-            background: #dcfce7;
-            color: #166534;
+            background: #DDF3D6;
+            color: #1E5E1E;
         }
         .messages .error {
-            background: #fee2e2;
-            color: #991b1b;
+            background: #FAD7D3;
+            color: #8B1A1A;
+        }
+        .messages .warning {
+            background: #FFEFB8;
+            color: #6b4600;
         }
         footer {
             text-align: center;
             padding: 20px;
-            color: #64748b;
+            color: #F3E3B0;
             font-size: 13px;
+        }
+        @media (max-width: 700px) {
+            header { padding: 12px 14px; }
+            header h1 { font-size: 20px; }
+            .container { margin: 14px auto; padding: 14px; }
         }
     </style>
 </head>
 <body>
     <header>
-        <h1>Mi Negocio</h1>
+        <h1>🌮 Taquería El Toro</h1>
            <nav>
-              <a href="{% url 'inicio' %}">Inicio</a>
-              <a href="{% url 'lista_productos' %}">Productos</a>
-              <a href="{% url 'lista_categorias' %}">Categorías</a>
-              <a href="{% url 'lista_clientes' %}">Clientes</a>
+              <a href="{% url 'inicio' %}" class="{% if request.path == '/' %}activo{% endif %}">Inicio</a>
+              <a href="{% url 'lista_productos' %}" class="{% if '/productos/' in request.path %}activo{% endif %}">Productos</a>
+              <a href="{% url 'lista_categorias' %}" class="{% if '/categorias/' in request.path %}activo{% endif %}">Categorías</a>
+              <a href="{% url 'lista_clientes' %}" class="{% if '/clientes/' in request.path %}activo{% endif %}">Clientes</a>
               {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}">Dashboard</a>
-                <span style="color:#38bdf8;">👤 {{ user.username }}</span>
+                <a href="{% url 'dashboard' %}" class="{% if '/dashboard/' in request.path %}activo{% endif %}">Dashboard</a>
+                <span style="color:#B22222; font-weight:bold;">👤 {{ user.username }}</span>
                 <form action="{% url 'logout' %}" method="post" style="display:inline;">
                   {% csrf_token %}
                   <button type="submit" class="btn btn-danger" style="margin-left:10px;">Cerrar sesión</button>
